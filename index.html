@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASMCS - Multi-Channel E-Commerce Management</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .card { background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 340px; }
+    .dash { width: 700px; display: none; }
+    input { width: 100%; padding: 10px; margin: 8px 0 16px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+    button { width: 100%; padding: 10px; background: #ee4d2d; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <div class="card" id="loginBox">
+    <h2>ASMCS Login</h2>
+    <label>Email</label>
+    <input type="text" id="user" placeholder="test@asmcs.co" />
+    <label>Password</label>
+    <input type="password" id="pass" placeholder="••••••••" />
+    <button onclick="login()">Sign In</button>
+    <p id="err" style="color:red; font-size:13px;"></p>
+  </div>
+
+  <div class="card dash" id="dashBox">
+    <h2>ASMCS Merchant Dashboard</h2>
+    <p>Store Integration Status: <strong>Pending Shopee API Connection</strong></p>
+    <table>
+      <tr><th>Module</th><th>Status</th></tr>
+      <tr><td>Order Management & Sync</td><td>Ready</td></tr>
+      <tr><td>Inventory & SKU Mapping</td><td>Ready</td></tr>
+      <tr><td>Shopee Open Platform Integration</td><td>Awaiting Sandbox/Live Authorization</td></tr>
+    </table>
+  </div>
+
+  <script>
+    function login() {
+      const u = document.getElementById('user').value.trim();
+      const p = document.getElementById('pass').value.trim();
+      if (u === 'test@asmcs.co' && p === 'password!') {
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('dashBox').style.display = 'block';
+      } else {
+        document.getElementById('err').innerText = 'Invalid demo credentials.';
+      }
+    }
+  </script>
+</body>
+</html>
